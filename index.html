@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>KOT Chun Kit (Jack) — Portfolio</title>
+  <style>
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("fonts/CormorantGaramond.ttf") format("truetype");
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("fonts/CormorantGaramond-Italic.ttf") format("truetype");
+      font-weight: 300 700;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/SourceSans3.ttf") format("truetype");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/SourceSans3-Italic.ttf") format("truetype");
+      font-weight: 200 900;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f3eee4;
+      --bg-2: #ebe4d6;
+      --ink: #1b332c;
+      --muted: #4d5c55;
+      --line: rgba(154, 90, 56, 0.45);
+      --copper: #9a5534;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Sans 3", "Libre Franklin", sans-serif;
+      font-size: 24px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ink); text-decoration: none; }
+    a:hover { color: var(--copper); }
+
+    .shell { width: min(1080px, calc(100% - 56px)); margin: 0 auto; }
+
+    .top {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", "EB Garamond", serif;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav a {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 78px 0 64px;
+    }
+    .kicker {
+      margin: 0 0 18px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--copper);
+    }
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    .double-rule {
+      width: 180px;
+      margin: 28px auto;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      height: 6px;
+    }
+    .lede {
+      margin: 0 auto;
+      max-width: 28em;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.35;
+      color: #243f36;
+    }
+
+    section {
+      padding: 56px 0 64px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 20px;
+    }
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .label-row::before, .label-row::after {
+      content: "";
+      height: 1px;
+      background: var(--line);
+      flex: 1;
+    }
+    h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+    h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+    h4 {
+      margin: 32px 0 12px;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      font-weight: 650;
+    }
+    .prose {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .about p { margin: 0 0 16px; font-size: 24px; }
+    .about p:last-child { margin-bottom: 0; }
+
+    .role {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .role + .role {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+    }
+    .org {
+      margin: 4px 0 14px;
+      color: var(--copper);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 24px;
+    }
+    .dates {
+      color: var(--muted);
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    ul { margin: 0; padding-left: 1.15em; }
+    li { margin: 0 0 12px; font-size: 24px; line-height: 1.65; }
+    li:last-child { margin-bottom: 0; }
+
+    .metric {
+      margin: 16px 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      color: #1b332c;
+    }
+
+    figure { margin: 22px 0 0; }
+    .frame {
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: rgba(27, 51, 44, 0.04);
+    }
+    figure img, video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0e1613;
+    }
+    figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 18px;
+      text-align: center;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .pair figure, .trio figure { margin: 0; }
+    .trio { display: grid; gap: 18px; margin-top: 8px; }
+
+    .skills { max-width: 860px; margin: 0 auto; }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 10px 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .skill-label {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+    }
+
+    .edu { max-width: 860px; margin: 0 auto; }
+    .edu-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .edu-line p { margin: 0; }
+
+    .contact-list {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 720px;
+    }
+    .contact-list li {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+    }
+    .contact-list .label {
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.from-left { transform: translateX(-48px); }
+    .reveal.from-right { transform: translateX(48px); }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.from-left, .reveal.from-right { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 760px) {
+      .shell { width: min(1080px, calc(100% - 32px)); }
+      .pair, .skill-row, .contact-list li { grid-template-columns: 1fr; }
+      h2 { white-space: normal; }
+      .dates { white-space: normal; }
+    }
+
+    @media print {
+      .reveal, .reveal.from-left, .reveal.from-right {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      html, body { background: #f3eee4 !important; color: #1b332c !important; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { color: #1b332c !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#top">KOT Chun Kit (Jack)</a>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#production">Production AI</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell hero">
+      <p class="kicker reveal">Portfolio</p>
+      <h1 class="reveal d1">KOT Chun Kit (Jack)</h1>
+      <div class="double-rule reveal d1"></div>
+      <p class="lede reveal d2">Machine learning and computer vision, from medical imaging research to production AI systems.</p>
+    </div>
+
+    <section id="about" class="about">
+      <div class="shell">
+        <div class="label-row reveal"><h2>About</h2></div>
+        <div class="prose reveal">
+          <p>I am a bioengineering graduate from the Hong Kong University of Science and Technology (HKUST), with a background in machine learning, computer vision, and medical imaging.</p>
+          <p>I currently work as an AI Researcher at QP Group, building production AI systems: an API gateway for remove-background and image upscaling, and a B2B 3D product mockup platform. I am looking toward Data Scientist and ML-related roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="production">
+      <div class="shell">
+        <div class="label-row reveal"><h2>Production AI</h2></div>
+        <article class="role reveal">
+          <div class="role-head">
+            <h3>AI Researcher</h3>
+            <span class="dates">May 2025 – Present</span>
+          </div>
+          <p class="org">QP Group</p>
+          <ul>
+            <li>Built an API gateway (FastAPI) for web users to run remove-background and image upscaling, with controls for file size limits, output formats, and model selection.</li>
+            <li>Designed and maintained a B2B 3D product mockup platform (FastAPI + Express/React + MongoDB + Docker) that turns uploaded artwork into 3D previews of printed products (cards, puzzles, packaging).</li>
+            <li>Orchestrated three GPU microservices (modeling, texturing, rendering) behind a single gateway, and owned gateway plus admin-panel architecture across four environments.</li>
+            <li>Established sandbox end-to-end regression tests (isolated DB + volume) and contract checks for error responses; changes went through code review.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="shell">
+        <div class="label-row reveal"><h2>Experience</h2></div>
+
+        <article class="role reveal">
+          <div class="role-head">
+            <h3>AI Algorithm Engineer</h3>
+            <span class="dates">Jan 2024 – Apr 2025</span>
+          </div>
+          <p class="org">TaikoEagle Medical</p>
+          <ul>
+            <li>Implemented and optimized nnUNet models for kidney and kidney stone segmentation in CT scans, including challenging swollen-kidney cases.</li>
+            <li>Implemented YOLOv8 for real-time tracking of kidney stones and endoscopic probes in video, improving surgical guidance.</li>
+          </ul>
+          <p class="metric">2D and 3D kidney segmentation in CT: Dice 0.9827 · IoU 0.9661</p>
+          <div class="pair">
+            <figure class="reveal from-left">
+              <div class="frame"><img data-parallax src="media/kidney-tracking-1.gif" alt="Endoscopic view of kidney stones before tracking overlay"></div>
+              <figcaption>Endoscopic view, kidney stone tracking.</figcaption>
+            </figure>
+            <figure class="reveal from-right">
+              <div class="frame"><img data-parallax src="media/kidney-tracking-2.gif" alt="Endoscopic view with kidney stone and probe detection overlays"></div>
+              <figcaption>Real-time tracking of kidney stones and the endoscopic probe.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="role reveal">
+          <div class="role-head">
+            <h3>Assistant Biomedical Engineer</h3>
+            <span class="dates">Jun 2023 – Dec 2023</span>
+          </div>
+          <p class="org">Kingsford Far East Limited</p>
+          <ul>
+            <li>Designed experimental protocols to evaluate fall-detection device sensitivity and accuracy.</li>
+            <li>Provided consultation on biomedical technologies, including ultrasound imaging.</li>
+          </ul>
+        </article>
+
+        <article class="role reveal">
+          <div class="role-head">
+            <h3>AI Researcher</h3>
+            <span class="dates">Mar 2022 – Apr 2023</span>
+          </div>
+          <p class="org">Pantheon Lab</p>
+          <ul>
+            <li>Developed deep learning models for lip synchronization, improving accuracy from 76% to 92% through architectural refinements and dataset optimization.</li>
+            <li>Enhanced lip-sync quality by integrating a super-resolution GAN (GFPGAN) to improve the visual clarity and alignment of synthesized frames.</li>
+            <li>Improved model generalization by addressing dataset imbalances through dataset ratio adjustments and applying effective data augmentation techniques.</li>
+            <li>Leveraged GCP and AWS for scalable training, preprocessing, and storage; streamlined training with PyTorch and monitored with TensorBoard, W&amp;B.</li>
+            <li>Built a PyQt5 desktop app for video editing, background removal, and digital-human dataset preparation; collaborated to integrate models into web apps.</li>
+          </ul>
+
+          <h4>Lip synchronization</h4>
+          <figure>
+            <div class="frame">
+              <video controls preload="metadata" poster="media/lipsync-thumb.png">
+                <source src="media/lipsync-video.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>Lip synchronization result. Accuracy improved from 76% to 92%.</figcaption>
+          </figure>
+
+          <h4>PyQt5 desktop app</h4>
+          <div class="trio">
+            <figure><div class="frame"><img src="media/pyqt-1.png" alt="PyQt5 desktop app, video trimming view"></div></figure>
+            <figure><div class="frame"><img src="media/pyqt-2.png" alt="PyQt5 desktop app, video cropping view"></div></figure>
+            <figure><div class="frame"><img src="media/pyqt-3.png" alt="PyQt5 desktop app, chromakey view"></div></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="shell">
+        <div class="label-row reveal"><h2>Research / ML &amp; CV</h2></div>
+        <article class="role">
+          <h3 class="reveal">Multiplexed Virtual Staining of Label-free Tissue Using Generative Adversarial Network</h3>
+          <p class="reveal" style="margin:12px 0 0;">Built an unsupervised StarGAN/CycleGAN pipeline for multiplexed virtual staining of label-free tissue, generating high-fidelity synthetic images for intraoperative assessment. The model is coined StarcleGAN.</p>
+
+          <h4>Model architecture</h4>
+          <figure class="reveal">
+            <div class="frame"><img data-parallax src="media/virtual-staining-architecture.png" alt="StarcleGAN architecture with translation and reconstruction paths"></div>
+            <figcaption>Translation path and reconstruction path of the virtual staining model.</figcaption>
+          </figure>
+
+          <h4>Results</h4>
+          <figure class="reveal">
+            <div class="frame"><img data-parallax src="media/virtual-staining-results.png" alt="Mouse kidney slices: unstained autofluorescence, H&amp;E and PAS ground truth, StarcleGAN and StarGAN outputs"></div>
+            <figcaption>Two slices of mouse kidney stained with H&amp;E and PAS, compared with generated results.</figcaption>
+          </figure>
+
+          <div class="pair">
+            <figure class="reveal from-left">
+              <div class="frame">
+                <video controls preload="metadata" poster="media/virtual-staining-he-thumb.png">
+                  <source src="media/virtual-staining-he-video.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Comparison with H&amp;E ground truth.</figcaption>
+            </figure>
+            <figure class="reveal from-right">
+              <div class="frame">
+                <video controls preload="metadata" poster="media/virtual-staining-pas-thumb.png">
+                  <source src="media/virtual-staining-pas-video.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Comparison with PAS ground truth.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="role">
+          <h3 class="reveal">User Interface Integration in a Deep-learning-assisted Imaging System</h3>
+          <p class="reveal" style="margin:12px 0 0;">The left side supports preview image generation, region-of-interest selection, and adding focus points. The right side supports live microscopy view streaming, brightness adjustment, and saving images.</p>
+          <figure class="reveal">
+            <div class="frame"><img data-parallax src="media/ui-integration-1.png" alt="Imaging system interface with raster scan preview and overview"></div>
+            <figcaption>Scan settings: preview, region of interest, and live microscopy overview.</figcaption>
+          </figure>
+          <p class="reveal" style="margin:18px 0 0;">In image transformation, the GUI lets the user convert a captured raw image into stained images with trained deep learning models.</p>
+          <figure class="reveal">
+            <div class="frame"><img data-parallax src="media/ui-integration-2.png" alt="Image staining tab showing unstained image beside stained image"></div>
+            <figcaption>Image staining: unstained image and stained output.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="shell">
+        <div class="label-row reveal"><h2>Skills</h2></div>
+        <div class="skills reveal">
+          <div class="skill-row"><div class="skill-label">Programming</div><div>Python, SQL, MATLAB, VBA</div></div>
+          <div class="skill-row"><div class="skill-label">ML / CV</div><div>PyTorch, OpenCV, NumPy, Scikit-learn, nnUNet, YOLOv8</div></div>
+          <div class="skill-row"><div class="skill-label">Backend &amp; Deploy</div><div>FastAPI, MongoDB, Docker, Express/React, Git, GCP, AWS</div></div>
+          <div class="skill-row"><div class="skill-label">Tools</div><div>Blender, PyQt, TensorBoard, Weights &amp; Biases</div></div>
+          <div class="skill-row"><div class="skill-label">Languages</div><div>Cantonese (Native), English (Fluent), Mandarin (Native)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="shell">
+        <div class="label-row reveal"><h2>Education</h2></div>
+        <div class="edu reveal">
+          <h3>Hong Kong University of Science and Technology (HKUST)</h3>
+          <div class="edu-line" style="margin-top:14px;">
+            <p>Master of Philosophy (M. Phil) in Bioengineering (BIEN)</p>
+            <span class="dates">Sep 2020 – Jun 2022</span>
+          </div>
+          <div class="edu-line">
+            <p>Bachelor of Engineering (B.Eng) in Chemical and Biomolecular Engineering</p>
+            <span class="dates">Sep 2016 – Jun 2020</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="label-row reveal"><h2>Contact</h2></div>
+        <ul class="contact-list reveal">
+          <li><span class="label">Email</span><a href="mailto:jackot0809@gmail.com">jackot0809@gmail.com</a></li>
+          <li><span class="label">Phone</span><a href="tel:+85254988532">+852 54988532</a></li>
+          <li><span class="label">Availability</span><span>One month</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell">KOT Chun Kit (Jack)</div></footer>
+
+  <script>
+    (function () {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const reveals = document.querySelectorAll(".reveal");
+      if (reduce.matches) {
+        reveals.forEach((el) => el.classList.add("in"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      reveals.forEach((el) => io.observe(el));
+
+      const parallax = document.querySelectorAll("[data-parallax]");
+      let ticking = false;
+      function update() {
+        const vh = window.innerHeight || 1;
+        parallax.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const mid = rect.top + rect.height / 2;
+          const delta = (mid - vh / 2) / vh;
+          const shift = Math.max(-8, Math.min(8, delta * -14));
+          el.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.03)";
+        });
+        ticking = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+</html>
