@@ -162,7 +162,7 @@
       max-width: 720px;
       margin: 0 auto;
     }
-    .about p { margin: 0 0 16px; font-size: 24px; }
+    .about p { margin: 0 0 16px; font-size: 24px; text-align: justify; text-justify: inter-word; }
     .about p:last-child { margin-bottom: 0; }
 
     .role {
@@ -254,13 +254,14 @@
 
     .edu { max-width: 860px; margin: 0 auto; }
     .edu-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 12px 24px;
       padding: 14px 0;
       border-top: 1px solid var(--line);
     }
+    .edu-line .dates { justify-self: end; white-space: nowrap; }
     .edu-line p { margin: 0; }
 
     .contact-list {
