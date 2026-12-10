@@ -198,6 +198,11 @@
     li { margin: 0 0 12px; font-size: 24px; line-height: 1.65; }
     li:last-child { margin-bottom: 0; }
 
+    .demo-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
     .metric {
       margin: 16px 0 0;
       font-family: "Cormorant Garamond", serif;
@@ -373,6 +378,27 @@
             <li>Orchestrated three GPU microservices (modeling, texturing, rendering) behind a single gateway, and owned gateway plus admin-panel architecture across four environments.</li>
             <li>Established sandbox end-to-end regression tests (isolated DB + volume) and contract checks for error responses; changes went through code review.</li>
           </ul>
+          <div class="pair">
+            <figure class="reveal from-left">
+              <div class="frame"><img src="media/demo-apple-original.jpg" alt="Public-domain studio photo of an apple on a white background"></div>
+              <figcaption>Original. Public-domain sample.</figcaption>
+            </figure>
+            <figure class="reveal from-right">
+              <div class="frame"><img src="media/demo-apple-removed-bg.png" alt="Same apple with the background removed, shown on a checkerboard"></div>
+              <figcaption>Background removed. Checkerboard shows transparency.</figcaption>
+            </figure>
+          </div>
+          <div class="pair">
+            <figure class="reveal from-left">
+              <div class="frame"><img src="media/demo-apple-upscale-before.png" alt="Close crop of the apple stem from the original photo"></div>
+              <figcaption>Before. Close crop of the original.</figcaption>
+            </figure>
+            <figure class="reveal from-right">
+              <div class="frame"><img src="media/demo-apple-upscale-after.png" alt="Same close crop after 2x upscaling"></div>
+              <figcaption>After 2× upscale. Same crop.</figcaption>
+            </figure>
+          </div>
+          <p class="demo-note">Demonstration images from a public-domain sample. Not workplace material.</p>
         </article>
       </div>
     </section>
